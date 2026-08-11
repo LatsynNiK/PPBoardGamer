@@ -1,0 +1,51 @@
+.collection {
+  padding: 2.5rem 0 4rem;
+}
+
+.collection__header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.collection__subtitle {
+  margin: 0 0 2rem;
+  color: var(--color-text-muted);
+}
+
+.collection__empty {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.collection__icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.collection__empty h2 {
+  margin: 0 0 0.75rem;
+}
+
+.collection__empty p {
+  margin: 0 0 1.5rem;
+  color: var(--color-text-muted);
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+:host ::ng-deep .collection__btn.p-button {
+  padding: 0.75rem 1.5rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+  font-weight: 600;
+}
+
+:host ::ng-deep .collection__btn.p-button:hover {
+  background: var(--color-accent-hover);
+}

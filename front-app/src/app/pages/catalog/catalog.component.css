@@ -1,0 +1,62 @@
+.catalog {
+  padding: 2.5rem 0 4rem;
+}
+
+.catalog__header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 2rem;
+}
+
+.catalog__subtitle {
+  margin: 0 0 2rem;
+  color: var(--color-text-muted);
+}
+
+.catalog__toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+:host ::ng-deep .catalog__filters.p-selectbutton {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .catalog__filters .p-button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+:host ::ng-deep .catalog__filters .p-button.p-highlight {
+  border-color: var(--color-accent);
+  background: rgba(212, 160, 86, 0.12);
+  color: var(--color-accent);
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.catalog__empty {
+  padding: 3rem;
+  text-align: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--color-border);
+}
+
+:host ::ng-deep .catalog__empty .p-message {
+  justify-content: center;
+  background: transparent;
+  border: none;
+}

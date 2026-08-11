@@ -1,0 +1,5 @@
+<div class="complexity-bar" [attr.aria-label]="'Сложность ' + level + ' из 5'">
+  @for (i of segments; track i) {
+    <span class="complexity-bar__segment" [class.complexity-bar__segment--filled]="i < level"></span>
+  }
+</div>

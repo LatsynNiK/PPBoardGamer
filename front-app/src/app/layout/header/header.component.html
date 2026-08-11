@@ -1,0 +1,21 @@
+<header class="header">
+  <div class="header__inner container">
+    <a routerLink="/" class="header__logo">
+      <span class="header__logo-icon">🎲</span>
+      <span class="header__logo-text">PPBoardGamer</span>
+    </a>
+
+    <nav class="header__nav">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="header__link">
+        Главная
+      </a>
+      <a routerLink="/catalog" routerLinkActive="active" class="header__link">Каталог</a>
+      <a routerLink="/collection" routerLinkActive="active" class="header__link">Коллекция</a>
+    </nav>
+
+    <div class="header__actions">
+      <p-button label="Войти" styleClass="header__btn header__btn--ghost" [text]="true" />
+      <p-button label="Регистрация" styleClass="header__btn header__btn--primary" />
+    </div>
+  </div>
+</header>

@@ -1,0 +1,221 @@
+@startuml PPBoardGamer-domain
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+skinparam backgroundColor #FEFEFE
+skinparam class {
+  BackgroundColor #FFF8EE
+  BorderColor #8B6914
+  ArrowColor #8B6914
+}
+
+title PPBoardGamer — доменная модель
+
+' ─────────────────────────────────────────────
+' Перечисления
+' ─────────────────────────────────────────────
+
+enum GameCategory {
+  STRATEGY
+  PARTY
+  FAMILY
+  COOPERATIVE
+  CARD
+  EURO
+}
+
+enum CollectionEntryType {
+  OWNED
+  WISHLIST
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+  COMPLETED
+}
+
+' ─────────────────────────────────────────────
+' Каталог
+' ─────────────────────────────────────────────
+
+package "Каталог" #FFF3E0 {
+
+  class Publisher {
+    +id: UUID
+    +name: String
+    +website: String?
+    +country: String?
+  }
+
+  class Game {
+    +id: UUID
+    +title: String
+    +titleEn: String
+    +description: Text
+    +category: GameCategory
+    +minPlayers: Int
+    +maxPlayers: Int
+    +playTimeMinutes: Int
+    +minAge: Int
+    +complexity: Int <<1..5>>
+    +year: Int
+    +bggId: String?
+    +featured: Boolean
+    +createdAt: DateTime
+    +updatedAt: DateTime
+    --
+    +averageRating(): Decimal
+    +playersLabel(): String
+  }
+
+  Game --> GameCategory : category
+  Game --> Publisher : published by
+}
+
+' ─────────────────────────────────────────────
+' Пользователи
+' ─────────────────────────────────────────────
+
+package "Пользователи" #E8F5E9 {
+
+  class User {
+    +id: UUID
+    +email: String
+    +username: String
+    +displayName: String
+    +passwordHash: String
+    +avatarUrl: String?
+    +registeredAt: DateTime
+    +lastLoginAt: DateTime?
+  }
+}
+
+' ─────────────────────────────────────────────
+' Коллекция
+' ─────────────────────────────────────────────
+
+package "Коллекция" #E3F2FD {
+
+  class CollectionEntry {
+    +id: UUID
+    +entryType: CollectionEntryType
+    +addedAt: DateTime
+    +notes: String?
+  }
+
+  CollectionEntry --> CollectionEntryType : type
+  CollectionEntry --> User : belongs to
+  CollectionEntry --> Game : references
+}
+
+' ─────────────────────────────────────────────
+' Отзывы
+' ─────────────────────────────────────────────
+
+package "Отзывы" #FCE4EC {
+
+  class Review {
+    +id: UUID
+    +rating: Decimal <<1.0..5.0>>
+    +title: String?
+    +body: Text
+    +createdAt: DateTime
+    +updatedAt: DateTime?
+  }
+
+  Review --> User : author
+  Review --> Game : about
+}
+
+' ─────────────────────────────────────────────
+' Журнал партий
+' ─────────────────────────────────────────────
+
+package "Журнал партий" #F3E5F5 {
+
+  class PlaySession {
+    +id: UUID
+    +playedAt: DateTime
+    +location: String?
+    +notes: Text?
+    +durationMinutes: Int?
+  }
+
+  class PlaySessionParticipant {
+    +id: UUID
+    +score: Int?
+    +isWinner: Boolean
+    +notes: String?
+  }
+
+  PlaySession --> Game : game played
+  PlaySession --> User : hosted by
+  PlaySession "1" *-- "1..*" PlaySessionParticipant : participants
+  PlaySessionParticipant --> User : player
+}
+
+' ─────────────────────────────────────────────
+' Сообщество (фаза 4)
+' ─────────────────────────────────────────────
+
+package "Сообщество" #ECEFF1 {
+
+  class Event {
+    +id: UUID
+    +title: String
+    +description: Text
+    +startsAt: DateTime
+    +endsAt: DateTime?
+    +location: String
+    +maxParticipants: Int?
+    +status: EventStatus
+  }
+
+  class EventRegistration {
+    +id: UUID
+    +registeredAt: DateTime
+    +status: String
+  }
+
+  class Friendship {
+    +id: UUID
+    +createdAt: DateTime
+    +acceptedAt: DateTime?
+  }
+
+  Event --> EventStatus : status
+  Event --> User : organizer
+  Event "1" *-- "0..*" EventRegistration : registrations
+  EventRegistration --> User : participant
+  Friendship --> User : requester
+  Friendship --> User : addressee
+}
+
+' ─────────────────────────────────────────────
+' Связи между контекстами
+' ─────────────────────────────────────────────
+
+User "1" -- "0..*" Review
+User "1" -- "0..*" CollectionEntry
+User "1" -- "0..*" PlaySession : hosts
+Game "1" -- "0..*" Review
+Game "1" -- "0..*" CollectionEntry
+Game "1" -- "0..*" PlaySession
+
+note right of Game
+  Агрегированный рейтинг и reviewCount
+  вычисляются из связанных Review.
+  Поля из фронтенда: rating, reviewCount,
+  imageColor — presentation/mock до API.
+end note
+
+note bottom of CollectionEntry
+  Заменяет отдельную сущность Collection:
+  одна запись = игра в библиотеке
+  или wishlist пользователя.
+end note
+
+@enduml
