@@ -1,0 +1,30 @@
+<div class="catalog container">
+  <header class="catalog__header">
+    <h1>Каталог игр</h1>
+    <p class="catalog__subtitle">{{ filteredGames.length }} {{ gamesCountLabel }}</p>
+  </header>
+
+  <div class="catalog__toolbar">
+    <app-search-bar placeholder="Поиск по названию..." />
+    <p-selectButton
+      [options]="categoryOptions"
+      [(ngModel)]="category"
+      optionLabel="label"
+      optionValue="value"
+      styleClass="catalog__filters"
+      (ngModelChange)="onCategoryChange($event)"
+    />
+  </div>
+
+  @if (filteredGames.length > 0) {
+    <div class="game-grid">
+      @for (game of filteredGames; track game.id) {
+        <app-game-card [game]="game" />
+      }
+    </div>
+  } @else {
+    <div class="catalog__empty">
+      <p-message severity="info" text="Игры не найдены. Попробуйте изменить запрос или фильтры." />
+    </div>
+  }
+</div>

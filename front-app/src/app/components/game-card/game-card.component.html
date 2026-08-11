@@ -1,0 +1,12 @@
+<a [routerLink]="['/games', game.id]" class="game-card">
+  <div class="game-card__cover" [style.background]="coverGradient">
+    <span class="game-card__dice">🎲</span>
+  </div>
+
+  <div class="game-card__body">
+    <p-tag [value]="categoryLabels[game.category]" styleClass="game-card__category" />
+    <h3 class="game-card__title">{{ game.title }}</h3>
+    <p class="game-card__meta">{{ playersLabel }} игр. · {{ game.playTimeMinutes }} мин</p>
+    <app-rating-stars [rating]="game.rating" size="sm" />
+  </div>
+</a>

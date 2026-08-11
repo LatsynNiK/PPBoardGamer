@@ -1,0 +1,15 @@
+.complexity-bar {
+  display: flex;
+  gap: 3px;
+}
+
+.complexity-bar__segment {
+  width: 20px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.complexity-bar__segment--filled {
+  background: var(--color-accent);
+}

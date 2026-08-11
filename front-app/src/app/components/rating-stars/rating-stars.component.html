@@ -1,0 +1,8 @@
+<span
+  class="rating-stars"
+  [class.rating-stars--sm]="size === 'sm'"
+  [attr.aria-label]="'Рейтинг ' + rating"
+>
+  <p-rating [ngModel]="starsValue" [readonly]="true" [cancel]="false" [stars]="5" />
+  <span class="rating-stars__value">{{ rating | number: '1.1-1' }}</span>
+</span>

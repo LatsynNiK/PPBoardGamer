@@ -1,0 +1,97 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26, 22, 18, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 64px;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.header__logo-icon {
+  font-size: 1.5rem;
+}
+
+.header__nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.header__link {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+}
+
+.header__link:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.header__link.active {
+  color: var(--color-accent);
+  background: rgba(212, 160, 86, 0.12);
+}
+
+.header__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+:host ::ng-deep .header__btn.p-button {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+:host ::ng-deep .header__btn--ghost.p-button {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: none;
+}
+
+:host ::ng-deep .header__btn--ghost.p-button:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+:host ::ng-deep .header__btn--primary.p-button {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border: none;
+}
+
+:host ::ng-deep .header__btn--primary.p-button:hover {
+  background: var(--color-accent-hover);
+}
+
+@media (max-width: 768px) {
+  .header__nav {
+    display: none;
+  }
+
+  :host ::ng-deep .header__btn--ghost.p-button {
+    display: none;
+  }
+}

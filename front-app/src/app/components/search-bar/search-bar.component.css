@@ -1,0 +1,56 @@
+.search-bar {
+  display: flex;
+  align-items: stretch;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(212, 160, 86, 0.2);
+}
+
+.search-bar__field {
+  flex: 1;
+  display: flex;
+}
+
+:host ::ng-deep .search-bar__field .p-inputtext {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+
+:host ::ng-deep .search-bar--large .search-bar__field .p-inputtext {
+  padding: 0.875rem 1.25rem 0.875rem 2.5rem;
+  font-size: 1rem;
+}
+
+:host ::ng-deep .search-bar__field .p-inputtext {
+  padding: 0.625rem 1rem 0.625rem 2.5rem;
+  font-size: 0.9rem;
+}
+
+:host ::ng-deep .search-bar__field .p-inputtext::placeholder {
+  color: var(--color-text-muted);
+}
+
+:host ::ng-deep .search-bar__field .p-input-icon {
+  color: var(--color-text-muted);
+}
+
+:host ::ng-deep .search-bar__btn.p-button {
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+:host ::ng-deep .search-bar__btn.p-button:hover {
+  color: var(--color-accent);
+  background: transparent;
+}

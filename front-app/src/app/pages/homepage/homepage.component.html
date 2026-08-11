@@ -1,0 +1,70 @@
+<div class="homepage">
+  <section class="hero">
+    <div class="hero__content container">
+      <p class="hero__eyebrow">Портал настольных игр</p>
+      <h1 class="hero__title">
+        Найди свою следующую
+        <br />
+        <span class="hero__accent">любимую игру</span>
+      </h1>
+      <p class="hero__subtitle">
+        Каталог из сотен настольных игр, личная коллекция, отзывы сообщества и рекомендации для
+        вечера с друзьями.
+      </p>
+      <div class="hero__search">
+        <app-search-bar [large]="true" placeholder="Каркассон, Wingspan, Azul..." />
+      </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <strong>500+</strong>
+          <span>игр в каталоге</span>
+        </div>
+        <div class="hero__stat">
+          <strong>1 200+</strong>
+          <span>отзывов</span>
+        </div>
+        <div class="hero__stat">
+          <strong>350+</strong>
+          <span>игроков</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__pattern" aria-hidden="true"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section__header">
+      <h2>Категории</h2>
+      <a routerLink="/catalog" class="section__link">Все игры →</a>
+    </div>
+    <div class="categories">
+      @for (cat of categories; track cat) {
+        <a routerLink="/catalog" [queryParams]="categoryQueryParams(cat)" class="category-chip">
+          {{ categoryLabels[cat] }}
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="section container">
+    <div class="section__header">
+      <h2>Рекомендуем</h2>
+      <a routerLink="/catalog" class="section__link">Смотреть каталог →</a>
+    </div>
+    <div class="game-grid">
+      @for (game of featured; track game.id) {
+        <app-game-card [game]="game" />
+      }
+    </div>
+  </section>
+
+  <section class="cta container">
+    <div class="cta__inner">
+      <h2>Собери свою коллекцию</h2>
+      <p>
+        Отмечай игры, которые у тебя есть, составляй список желаний и делись с друзьями.
+      </p>
+      <p-button label="Перейти в коллекцию" routerLink="/collection" styleClass="cta__btn" />
+    </div>
+  </section>
+</div>

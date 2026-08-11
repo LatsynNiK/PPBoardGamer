@@ -1,0 +1,65 @@
+@if (!game) {
+  <div class="game-detail container">
+    <div class="game-detail__not-found">
+      <h1>Игра не найдена</h1>
+      <a routerLink="/catalog">← Вернуться в каталог</a>
+    </div>
+  </div>
+} @else {
+  <div class="game-detail container">
+    <a routerLink="/catalog" class="game-detail__back">← Каталог</a>
+
+    <div class="game-detail__layout">
+      <div class="game-detail__cover" [style.background]="coverGradient">
+        <span class="game-detail__dice">🎲</span>
+      </div>
+
+      <div class="game-detail__info">
+        <p-tag [value]="categoryLabels[game.category]" styleClass="game-detail__category" />
+        <h1 class="game-detail__title">{{ game.title }}</h1>
+        <p class="game-detail__title-en">{{ game.titleEn }}</p>
+
+        <div class="game-detail__rating">
+          <app-rating-stars [rating]="game.rating" />
+          <span class="game-detail__reviews">{{ game.reviewCount }} отзывов</span>
+        </div>
+
+        <p-divider />
+
+        <p class="game-detail__description">{{ game.description }}</p>
+
+        <dl class="game-detail__specs">
+          <div class="game-detail__spec">
+            <dt>Игроки</dt>
+            <dd>{{ playersLabel }}</dd>
+          </div>
+          <div class="game-detail__spec">
+            <dt>Время партии</dt>
+            <dd>{{ game.playTimeMinutes }} мин</dd>
+          </div>
+          <div class="game-detail__spec">
+            <dt>Возраст</dt>
+            <dd>{{ game.minAge }}+</dd>
+          </div>
+          <div class="game-detail__spec">
+            <dt>Год</dt>
+            <dd>{{ game.year }}</dd>
+          </div>
+          <div class="game-detail__spec">
+            <dt>Издатель</dt>
+            <dd>{{ game.publisher }}</dd>
+          </div>
+          <div class="game-detail__spec">
+            <dt>Сложность</dt>
+            <dd><app-complexity-bar [level]="game.complexity" /></dd>
+          </div>
+        </dl>
+
+        <div class="game-detail__actions">
+          <p-button label="+ В коллекцию" icon="pi pi-plus" styleClass="game-detail__btn game-detail__btn--primary" />
+          <p-button label="В wishlist" icon="pi pi-star" styleClass="game-detail__btn game-detail__btn--secondary" [outlined]="true" />
+        </div>
+      </div>
+    </div>
+  </div>
+}

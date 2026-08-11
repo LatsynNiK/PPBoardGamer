@@ -1,0 +1,61 @@
+@startuml PPBoardGamer-use-cases
+!theme plain
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+
+title PPBoardGamer — диаграмма прецедентов
+
+left to right direction
+
+actor "Гость" as Guest
+actor "Пользователь" as User
+actor "Организатор" as Organizer
+
+rectangle "PPBoardGamer Portal" {
+
+  usecase "Просмотр каталога игр" as UC1
+  usecase "Поиск и фильтрация игр" as UC2
+  usecase "Просмотр карточки игры" as UC3
+
+  usecase "Регистрация / вход" as UC4
+  usecase "Управление коллекцией" as UC5
+  usecase "Wishlist" as UC6
+  usecase "Написать отзыв" as UC6b
+
+  usecase "Записать сыгранную партию" as UC7
+  usecase "Просмотр истории партий" as UC8
+
+  usecase "Создать событие" as UC9
+  usecase "Записаться на событие" as UC10
+  usecase "Поиск игроков (LFG)" as UC11
+}
+
+Guest --> UC1
+Guest --> UC2
+Guest --> UC3
+
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC6b
+User --> UC7
+User --> UC8
+User --> UC10
+User --> UC11
+
+Organizer --> UC9
+Organizer --|> User
+
+UC2 ..> UC1 : <<include>>
+UC6 ..> UC5 : <<extend>>
+UC6b ..> UC3 : <<extend>>
+
+note right of UC5
+  Фаза 3 — backend + auth
+end note
+
+note right of UC9
+  Фаза 4 — сообщество
+end note
+
+@enduml
