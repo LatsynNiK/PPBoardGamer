@@ -1,0 +1,150 @@
+@startuml PPBoardGamer-er
+title PPBoardGamer — ER-диаграмма
+
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+skinparam backgroundColor #FEFEFE
+skinparam defaultFontName "Segoe UI"
+skinparam ArrowColor #8B6914
+skinparam entity {
+  BackgroundColor #FFF8EE
+  BorderColor #8B6914
+}
+skinparam note {
+  BackgroundColor #FFFDF5
+  BorderColor #D9C48A
+}
+
+' ═════════════════════════════════════════════
+' 1. Настольная игра
+' ═════════════════════════════════════════════
+
+entity "board_game" as board_game {
+  * id : uuid <<PK>>
+  --
+  * title : varchar(255)
+  * title_en : varchar(255)
+  * description : text
+  * category : board_game_category
+  * min_players : smallint
+  * max_players : smallint
+  * play_time_minutes : smallint
+  * min_age : smallint
+  * complexity : smallint <<1..5>>
+  * year : smallint
+  publisher : varchar(255)
+}
+
+' ═════════════════════════════════════════════
+' 2. Игрок
+' ═════════════════════════════════════════════
+
+entity "player" as player {
+  * id : uuid <<PK>>
+  --
+  * username : varchar(50) <<UQ>>
+  * display_name : varchar(100)
+  * email : varchar(255) <<UQ>>
+  avatar_url : varchar(500)
+  * registered_at : timestamptz
+}
+
+' ═════════════════════════════════════════════
+' 3. Матч
+' ═════════════════════════════════════════════
+
+entity "match" as match {
+  * id : uuid <<PK>>
+  --
+  * board_game_id : uuid <<FK>>
+  * meeting_id : uuid <<FK>>
+  winner_player_id : uuid <<FK>>
+  * played_at : timestamptz
+  duration_minutes : smallint
+  notes : text
+}
+
+' ═════════════════════════════════════════════
+' 4. Место встречи
+' ═════════════════════════════════════════════
+
+entity "meeting_place" as meeting_place {
+  * id : uuid <<PK>>
+  --
+  * name : varchar(255)
+  address : varchar(500)
+  city : varchar(100)
+  description : text
+  website : varchar(255)
+}
+
+' ═════════════════════════════════════════════
+' 5. Встреча
+' ═════════════════════════════════════════════
+
+entity "meeting" as meeting {
+  * id : uuid <<PK>>
+  --
+  * place_id : uuid <<FK>>
+  * organizer_id : uuid <<FK>>
+  * title : varchar(255)
+  description : text
+  * starts_at : timestamptz
+  ends_at : timestamptz
+  max_players : smallint
+  * status : meeting_status
+}
+
+' ═════════════════════════════════════════════
+' Связи
+' ═════════════════════════════════════════════
+
+board_game "1" -- "0..*" match : "сыграна в"
+meeting_place "1" -- "0..*" meeting : "принимает"
+meeting "1" -- "0..*" match : "включает"
+player "1" -- "0..*" meeting : "организует"
+player "0..*" -- "0..*" meeting : "участвует"
+player "0..1" -- "0..*" match : "победил в"
+
+' ═════════════════════════════════════════════
+' Ограничения и примечания
+' ═════════════════════════════════════════════
+
+note bottom of board_game
+  board_game_category:
+  strategy | party | family | cooperative | card | euro
+
+  complexity = 1..5, min_players ≤ max_players.
+end note
+
+note bottom of meeting
+  meeting_status:
+  planned | confirmed | cancelled | completed
+
+  Встреча = несколько игроков + несколько матчей.
+  max_players — лимит участников (NULL = без лимита).
+end note
+
+note bottom of match
+  winner_player_id может быть NULL
+  (ничья или победитель не определён).
+end note
+
+note right of player
+  M:N «участвует» (player ↔ meeting)
+  реализуется таблицей meeting_participant
+  (meeting_id, player_id).
+
+  Опционально: match_participant
+  (match_id, player_id, score) для состава
+  и счёта в конкретном матче.
+end note
+
+legend right
+  Текущая версия фронтенда работает
+  на mock-данных. Схема описывает
+  целевую БД по доменной модели.
+endlegend
+
+@enduml

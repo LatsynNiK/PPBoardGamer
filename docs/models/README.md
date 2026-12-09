@@ -7,6 +7,7 @@
 | Файл | Описание |
 |------|----------|
 | [PPBoardGamer-domain.puml](./PPBoardGamer-domain.puml) | Классы, перечисления, связи |
+| [PPBoardGamer-er.puml](./PPBoardGamer-er.puml) | ER-диаграмма (таблицы, PK/FK, ограничения) |
 | [PPBoardGamer-use-cases.puml](./PPBoardGamer-use-cases.puml) | Прецеденты портала |
 
 ## Просмотр диаграмм
